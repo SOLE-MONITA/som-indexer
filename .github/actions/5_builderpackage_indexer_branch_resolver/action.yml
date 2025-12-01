@@ -1,0 +1,26 @@
+name: "Branch Resolver"
+description: "Select the appropriate branch for dependent repositories based on the current branch"
+inputs:
+  branch:
+    description: "Branch to check"
+    required: true
+outputs:
+  som_indexer_plugins_branch:
+    description: "Branch to use in som-indexer-plugins repository."
+    value: ${{ steps.resolve.outputs.som_indexer_plugins_branch }}
+  som_indexer_reporting_branch:
+    description: "Branch to use in som-indexer-reporting repository."
+    value: ${{ steps.resolve.outputs.som_indexer_reporting_branch }}
+  som_indexer_security_analytics_branch:
+    description: "Branch to use in som-indexer-security-analytics repository."
+    value: ${{ steps.resolve.outputs.som_indexer_security_analytics_branch }}
+runs:
+  using: "composite"
+  steps:
+    - id: resolve
+      run: |
+        eval $(${{ github.action_path }}/resolve_branches.sh "${{ inputs.branch }}" | awk -F= '{gsub("-", "_", $1); print toupper($1)"_BRANCH="$2}')
+        echo "som_indexer_plugins_branch=$SOM_INDEXER_PLUGINS_BRANCH" >> $GITHUB_OUTPUT
+        echo "som_indexer_reporting_branch=$SOM_INDEXER_REPORTING_BRANCH" >> $GITHUB_OUTPUT
+        echo "som_indexer_security_analytics_branch=$SOM_INDEXER_SECURITY_ANALYTICS_BRANCH" >> $GITHUB_OUTPUT
+      shell: bash

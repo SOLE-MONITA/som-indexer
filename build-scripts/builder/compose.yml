@@ -1,0 +1,24 @@
+services:
+  som-indexer-builder:
+    image: som-indexer-builder:${VERSION}
+    container_name: som-indexer-builder_${VERSION}
+    build:
+      context: ./../..
+      dockerfile: ${REPO_PATH}/build-scripts/builder/Dockerfile
+    environment:
+      - INDEXER_PLUGINS_BRANCH=${INDEXER_PLUGINS_BRANCH:-main}
+      - INDEXER_REPORTING_BRANCH=${INDEXER_REPORTING_BRANCH:-main}
+      - REVISION=${REVISION:-0}
+      - IS_STAGE=${IS_STAGE:-false}
+      - DISTRIBUTION=${DISTRIBUTION:-rpm}
+      - ARCHITECTURE=${ARCHITECTURE:-x64}
+    volumes:
+      - ${REPO_PATH}:/home/som-indexer
+      - som-indexer-plugins:/home/som-indexer/som-indexer-plugins
+      - som-indexer-reporting:/home/som-indexer/som-indexer-reporting
+    entrypoint: ["/bin/bash", "/entrypoint.sh"]
+    user: "1000:1000"
+    working_dir: /home/som-indexer
+volumes:
+  som-indexer-plugins:
+  som-indexer-reporting:
