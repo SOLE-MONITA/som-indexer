@@ -77,7 +77,7 @@ dependencies {
   implementation "com.google.auth:google-auth-library-credentials:1.38.0"
   implementation "com.google.auth:google-auth-library-oauth2-http:1.38.0"
   runtimeOnly "com.google.oauth-client:google-oauth-client:1.39.0" // 1.39.0 in bom
-  implementation "com.google.api-client:google-api-client:2.7.2"
+  implementation "com.google.api-client:google-api-client:2.8.1"
   implementation "com.google.http-client:google-http-client:1.47.1"
   runtimeOnly "com.google.http-client:google-http-client-gson:1.47.1"
   runtimeOnly "com.google.http-client:google-http-client-appengine:1.47.1"
