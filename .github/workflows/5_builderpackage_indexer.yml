@@ -121,7 +121,7 @@ jobs:
       reporting_plugin_ref: ${{ steps.branches.outputs.som_indexer_reporting_branch }}
       security_analytics_plugin_ref: ${{ steps.branches.outputs.som_indexer_security_analytics_branch }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
       - name: Resolve branches
         id: branches
         uses: ./.github/actions/5_builderpackage_indexer_branch_resolver
@@ -134,7 +134,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       opensearch_version: ${{ steps.version.outputs.opensearch_version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - name: Get Som Indexer version
         id: version
@@ -153,7 +153,7 @@ jobs:
       version: ${{ steps.plugins_version.outputs.version }}
       opensearch_version: ${{ steps.plugins_version.outputs.opensearch_version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           repository: som/som-indexer-plugins
           ref: ${{ needs.branches.outputs.som_plugins_ref }}
@@ -174,7 +174,7 @@ jobs:
       version: ${{ steps.reporting_version.outputs.version }}
       opensearch_version: ${{ steps.reporting_version.outputs.opensearch_version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           repository: som/som-indexer-reporting
           ref: ${{ needs.branches.outputs.reporting_plugin_ref }}
@@ -195,7 +195,7 @@ jobs:
       version: ${{ steps.security_analytics_version.outputs.version }}
       opensearch_version: ${{ steps.security_analytics_version.outputs.opensearch_version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           repository: som/som-indexer-security-analytics
           ref: ${{ needs.branches.outputs.security_analytics_plugin_ref }}
@@ -241,7 +241,7 @@ jobs:
               '{distribution: $distribution, architecture: $architecture}'
           )
           echo "matrix=$matrix" >> $GITHUB_OUTPUT
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
       - id: previous_release
         name: Get latest Som release from GitHub
         run: |
@@ -266,7 +266,7 @@ jobs:
     outputs:
       hash: ${{ steps.save-hash.outputs.hash }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           repository: som/som-indexer-plugins
           ref: ${{ needs.branches.outputs.som_plugins_ref }}
@@ -310,7 +310,7 @@ jobs:
     env:
       plugin_name: som-indexer-reports-scheduler
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           repository: som/som-indexer-reporting
           ref: ${{ needs.branches.outputs.reporting_plugin_ref }}
@@ -352,7 +352,7 @@ jobs:
     env:
       plugin_name: som-indexer-security-analytics
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           repository: som/som-indexer-security-analytics
           ref: ${{ needs.branches.outputs.security_analytics_plugin_ref }}
@@ -394,7 +394,7 @@ jobs:
     outputs:
       name: ${{ steps.package.outputs.name }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       # Download plugins
       - name: Download plugins
