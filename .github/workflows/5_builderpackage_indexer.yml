@@ -277,7 +277,7 @@ jobs:
           java-version: 21
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Get version
         id: version
@@ -321,7 +321,7 @@ jobs:
           java-version: 21
 
       - name: Setup Gradle # Used for caching
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Get version
         id: version
@@ -363,7 +363,7 @@ jobs:
           java-version: 21
 
       - name: Setup Gradle # Used for caching
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Get version
         id: version
@@ -414,7 +414,7 @@ jobs:
           java-version: 21
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Provision
         if: ${{ matrix.distribution == 'deb' }}
