@@ -95,7 +95,7 @@ jobs:
 
       # Download tarball
       - name: Download tarball
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v6
         with:
           path: ${{env.docker_path }}
           merge-multiple: true
